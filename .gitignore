@@ -1,0 +1,25 @@
+# Built or downloaded
+/build/
+/models/
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.coverage
+
+# AI model weights
+*.gguf
+*.bin
+
+# Chats are personal and must never be committed
+*.sqlite*
+*.log
+.env
+.env.*
+*.pem
+*.p12
+*.key
+
+.DS_Store
+.vscode/
+.idea/

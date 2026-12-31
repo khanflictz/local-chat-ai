@@ -1,0 +1,5 @@
+# Each skip has a reason. Everything else must be clean.
+skips:
+  - B110 # try/except/pass: the model is still starting, so its socket is not there yet
+  - B404 # helper programs are the point of the app
+  - B603 # they are always run with argument lists, never through a shell
