@@ -41,25 +41,71 @@ Swift and SwiftUI · Python 3.9, standard library only · llama.cpp · Ollama ·
 
 ## Install
 
-You need an Apple silicon Mac with macOS 14 or newer, and about 3.4 GB of disk for the model. Xcode is not needed, only Apple's command line tools (`xcode-select --install`).
+### What you need
+
+| | |
+|---|---|
+| **Mac** | Apple silicon (M1 or newer), macOS 14 or newer. Windows and Intel Macs do not work. |
+| **Memory** | Developed on an M3 Pro with 18 GB. Other sizes are untested. |
+| **Free disk space** | About 3.4 GB for the model. |
+
+**Using an AI helper?** Ask it to read [AGENTS.md](AGENTS.md) first. It lists the setup, the commands and the rules in one short page.
+
+### Steps
+
+Run these in order, in the same Terminal window.
+
+**1. Apple's command line tools.** Skip this if you have them. The full Xcode is not needed.
+
+```bash
+xcode-select --install
+```
+
+**2. Homebrew.** Follow [brew.sh](https://brew.sh), including the "Next steps" it prints at the end. Then:
 
 ```bash
 brew install llama.cpp
 ```
 
+**3. Get the code.**
+
+```bash
+git clone https://github.com/khanflictz/local-chat-ai.git && cd local-chat-ai
+```
+
+**4. Download the AI model.** This is the big one, about 3.4 GB. Each file is checked against a SHA-256.
+
 ```bash
 python3 scripts/fetch_models.py
 ```
+
+**5. Build the app.** This takes a minute or two.
 
 ```bash
 scripts/build.sh
 ```
 
+**6. Open it**, type a question and press Return.
+
 ```bash
 open "build/Local Chat AI.app"
 ```
 
-Other GGUF chat models work too. Put them in `~/Library/Application Support/LocalChatAI/Models`. Models from LM Studio show up by themselves.
+To keep the app, drag it from the `build` folder into Applications. Other GGUF chat models work too: put them in `~/Library/Application Support/LocalChatAI/Models`. Models from LM Studio show up by themselves.
+
+### If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `No models yet. See the README.` | Run step 4, then pick **Check for models again** in the model menu. |
+| `llama.cpp is missing.` | Run step 2 again. |
+| `The model couldn't load.` | Close other big apps to free some memory, or pick a smaller model. |
+| `Another chat is using a model.` | Wait for that answer to finish. |
+| `Your PC isn't answering.` | Wake the PC, start Ollama, and check that both computers are on the same Tailscale network. |
+
+**Update:** run `git pull`, then steps 5 and 6.
+
+**Remove:** delete the app and `~/Library/Application Support/LocalChatAI`. That folder holds your chats and the model.
 
 ## Use your own PC
 
@@ -93,7 +139,7 @@ scripts/check_swift.sh
 
 18 tests cover the engine and 21 checks cover the app's history, file reading and the way to the engine. They use small stand-ins for llama.cpp and Ollama, so they need no model and never touch your chats.
 
-CI runs them with Ruff, Bandit, pip-audit, Gitleaks, and a script that refuses models, chats and personal paths. Actions are pinned to commits. CodeQL and the macOS build run once the repository is public.
+CI runs them with Ruff, Bandit, pip-audit, Gitleaks, and a script that refuses models, chats and personal paths. Actions are pinned to commits. CodeQL scans the Python code, and a macOS job builds the app and runs every test.
 
 ## Choices worth explaining
 
